@@ -1,0 +1,197 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --text-color: #333;
+    --bg-color: #f4f4f4;
+    --white: #ffffff;
+    --border-color: #ddd;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+
+header {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.profile-photo {
+    border-radius: 50%;
+    width: 160px;
+    height: 10px;
+    object-fit: cover;
+}
+
+.profile-photo{
+    width: 150px;
+    height: 150px;
+    border-radius: 50;
+    object-fit: cover;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover, nav a:focus {
+    color: var(--accent-color);
+    outline: 2px solid var(--accent-color);
+}
+
+
+section {
+    background: var(--white);
+    padding: 20px;
+    margin-bottom: 0px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--accent-color);
+    margin-top: 5px;
+}
+
+
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-areas:
+            "perfil      perfil"
+            "experiencia experiencia"
+            "projectes   formacio"
+            "projectes   interessos"
+            "habilitats  habilitats";
+        gap: 20px;
+        align-items: start;
+    }
+    #perfil { grid-area: perfil; }
+    #experiencia { grid-area: experiencia; }
+    #projectes { grid-area: projectes; }
+    #formacio { 
+        grid-area: formacio;
+        height: 100%;
+    }
+    #interessos { 
+        grid-area: interessos;
+        height: 100%;
+    }
+    #habilitats { grid-area: habilitats; }
+    
+    #formacio, #interessos {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: left;
+}
+
+header nav ul {
+    justify-content: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+
+@media print {
+    body { background: white; color: black; }
+    header, footer { background: none; color: black; }
+    .btn-link { display: none; }
+    
+    
+    a::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8rem;
+    }
+    
+    section { border: none; border-bottom: 1px solid #ccc; }
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--accent-color);
+    margin-top: 5px;
+}
+
+
+#interessos {
+    background: var(--white);
+    padding: 2rem;
+    margin-bottom: 5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.5s ease;
+}
+
+#interessos:hover{
+    transform: scale(1.1);
+}
+
+.header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+#projectes ul li {
+    margin-bottom: 2rem;
+}
